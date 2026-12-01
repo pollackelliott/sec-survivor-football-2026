@@ -1,0 +1,37 @@
+/* Full Grid: immersive, zoomable read-only presentation of the public picks grid. */
+html.grid-expanded,body.grid-expanded{overflow:hidden;height:100%;overscroll-behavior:none;background:var(--panel);}
+body.grid-expanded::before,body.grid-expanded .wrap{visibility:hidden;}
+#view-grid{margin-top:-8px;}
+.grid-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:6px;margin:0 0 3px;padding:0 2px;}
+.grid-actions .grid-hint{margin:0;font-size:10px;color:var(--text);text-align:left;}
+.full-grid-trigger{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;min-height:24px;padding:3px 2px;background:transparent;border:0;border-radius:0;color:var(--text);font:700 10.5px var(--body);white-space:nowrap;cursor:pointer;}
+.full-grid-trigger::after{content:'';position:absolute;inset:-7px -6px;}
+.full-grid-trigger:focus-visible,.full-grid-view button:focus-visible,.full-grid-view input:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.full-grid-view{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;background:var(--panel);color:var(--text);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
+.full-grid-view[hidden]{display:none;}
+.full-grid-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;background:var(--panel);border-bottom:1px solid var(--hair);flex:none;}
+.full-grid-heading{font-weight:900;font-size:17px;letter-spacing:.025em;text-transform:uppercase;}
+.full-grid-close{min-width:74px;min-height:40px;border:1px solid var(--hair);border-radius:9px;background:var(--panel-2);color:var(--text);font:700 13px var(--body);cursor:pointer;}
+.full-grid-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px;background:var(--panel-2);border-bottom:1px solid var(--hair);flex:none;}
+.full-grid-controls button{border:1px solid var(--hair);background:var(--panel);color:var(--text);padding:9px 10px;min-height:38px;border-radius:8px;font:700 12px var(--body);cursor:pointer;}
+.full-grid-controls button[aria-pressed="true"]{background:var(--text);color:var(--panel);border-color:var(--text);}
+.full-grid-zoom-label{font-size:11px;font-weight:700;color:var(--text-dim);white-space:nowrap;}
+.full-grid-slider{flex:1 1 95px;min-width:70px;accent-color:var(--text);touch-action:auto;}
+.full-grid-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--panel);}
+.full-grid-stage{position:relative;width:100%;margin:0 auto;}
+.full-grid-table{width:100%;transform-origin:top left;--fg-name-width:clamp(82px,22vw,160px);--fg-str-width:clamp(24px,7vw,40px);}
+.full-grid-stage.zoomed .full-grid-table{position:absolute;top:0;left:0;transform:scale(var(--grid-zoom));}
+.full-grid-table table.grid{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;}
+.full-grid-table table.grid th.corner,.full-grid-table table.grid td.name-cell{width:var(--fg-name-width);min-width:0;max-width:var(--fg-name-width);box-sizing:border-box;padding:8px 3px;left:0;}
+.full-grid-table table.grid th.strike-head,.full-grid-table table.grid td.strike-cell{width:var(--fg-str-width);min-width:0;max-width:var(--fg-str-width);box-sizing:border-box;padding:8px 1px;left:var(--fg-name-width);}
+.full-grid-table table.grid th.wk-head{width:auto;min-width:0;padding:10px 0;font-size:9px;letter-spacing:0;}
+.full-grid-table table.grid tbody td.pick{min-width:0;padding:8px 0;font-size:clamp(7px,1.8vw,11px);letter-spacing:-.025em;overflow:hidden;text-overflow:ellipsis;}
+.full-grid-table table.grid .name-cell .name-text{font-size:clamp(8px,2vw,11px);max-width:calc(100% - 9px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.full-grid-table table.grid .name-cell .team-dot{width:7px;height:7px;}
+.full-grid-table table.grid td.strike-cell{font-size:10px;}
+.full-grid-table table.grid tr.placeholder-row td{height:31px;}
+/* Football has no strikes column, and uses a left-aligned name/fandom pair. */
+.full-grid-table.full-grid-football{--fg-name-width:clamp(86px,24vw,160px);}
+.full-grid-table.full-grid-football table.grid .name-cell .name-inner{gap:3px;}
+.full-grid-table.full-grid-football table.grid .name-cell .name-text{min-width:0;flex:1;}
+.full-grid-table.full-grid-football table.grid th.corner,.full-grid-table.full-grid-football table.grid td.name-cell{text-align:left;}
