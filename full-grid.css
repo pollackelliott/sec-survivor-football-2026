@@ -32,6 +32,7 @@ body.grid-expanded::before,body.grid-expanded .wrap{visibility:hidden;}
 .full-grid-table table.grid tr.placeholder-row td{height:31px;}
 /* Football has no strikes column, and uses a left-aligned name/fandom pair. */
 .full-grid-table.full-grid-football{--fg-name-width:clamp(86px,24vw,160px);}
+.full-grid-table.full-grid-football table.grid th.wk-head{font-size:clamp(6px,1.8vw,9px);letter-spacing:-.07em;white-space:nowrap;overflow:hidden;}
 .full-grid-table.full-grid-football table.grid .name-cell .name-inner{gap:3px;}
 .full-grid-table.full-grid-football table.grid .name-cell .name-text{min-width:0;flex:1;}
 .full-grid-table.full-grid-football table.grid th.corner,.full-grid-table.full-grid-football table.grid td.name-cell{text-align:left;}
